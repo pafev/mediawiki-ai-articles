@@ -3,12 +3,17 @@ services:
     build:
       context: ./mediawiki
       dockerfile: Dockerfile
+    environment:
+      POSTGRES_USER: wikiuser
+      POSTGRES_PASSWORD: wikipass
+      POSTGRES_DB: wikidb
+      POSTGRES_HOST: mediawikidb
     networks:
       - wikiweb
       - wikidb
     volumes:
       - wikidata:/var/www/html
-      - ./LocalSettings.php:/var/www/html/LocalSettings.php
+      - ./mediawiki/LocalSettings.php:/var/www/html/LocalSettings.php
 
   nginx:
     image: nginx:1.21.5-alpine

@@ -16,7 +16,9 @@ if ( !defined( 'MEDIAWIKI' ) ) {
 }
 
 
-
+/* require_once __DIR__ . '/vendor/autoload.php'; */
+/* $dotenv = Dotenv\Dotenv::createUnsafeImmutable(__DIR__); */
+/* $dotenv->load(); */
 
 ## Uncomment this to disable output compression
 # $wgDisableOutputCompression = true;
@@ -57,10 +59,10 @@ $wgEmailAuthentication = true;
 
 ## Database settings
 $wgDBtype = "postgres";
-$wgDBserver = "mediawikidb";
-$wgDBname = "wikidb";
-$wgDBuser = "wikiuser";
-$wgDBpassword = "wikipass";
+$wgDBserver = getenv('POSTGRES_HOST');
+$wgDBname = getenv('POSTGRES_DB');
+$wgDBuser = getenv('POSTGRES_USER');
+$wgDBpassword = getenv('POSTGRES_PASSWORD');
 
 # Postgres specific settings
 $wgDBport = "5432";
